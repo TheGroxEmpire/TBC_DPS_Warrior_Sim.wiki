@@ -1,12 +1,12 @@
 # Items, Gems, and Buffs Database
 Items, gems, and buffs are stored in vectors inside ``Armory.hpp``. To understand how they work, first we need to take a look at the ``Attributes`` and ``Special_stats`` constructors inside ``Attributes.hpp``.
-### ``Attributes``
+### Attributes
 ```
 Attributes(double strength, double agility) : strength{strength}, agility{agility} {};
 ```
 ``Attributes`` vector would take two inputs only: strength and agility. ``Attributes{10, 10}`` for example, would give it 10 strength and 10 agility and ``Attributes{10, 0}`` would give it 10 strength only.
 
-### ``Special_stats``
+### Special_stats
 ```
  Special_stats(double critical_strike, double hit, double attack_power, double chance_for_extra_hit = 0.0,
                   double haste = 0.0, double damage_mod_physical = 0, double stat_multiplier = 0,
@@ -34,7 +34,7 @@ Stats such as critical strike, hit, attack_power, etc are handled here in this v
 If we want to give it 2% crit and 40 AP we'd write it like this ``Special_Stats{2, 0, 40}``. It gets a bit long to write if we want to give it stats that are further behind in the vectors e.g., expertise and armor pen. For example, we want to write 100 armor pen on it: ``Special_Stats{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100}``.
 
 Sometimes, an item would have ``Hit_effect`` (Procs) or ``Use_effect`` (CD) on it. In those occasion we would input those vector too.
-### ``Hit_effect``
+### Hit_effect
 ```
  Hit_effect(std::string name, Type type, Attributes attribute_boost, Special_stats special_stats_boost,
                double damage, int duration, double cooldown, double probability, double attack_power_boost = 0, int n_targets = 1,
@@ -55,7 +55,7 @@ Sometimes, an item would have ``Hit_effect`` (Procs) or ``Use_effect`` (CD) on i
         , max_stacks(max_stacks){};
 ```
 
-### ``Use_effect``
+### Use_effect
 ```
 Use_effect(std::string name, Effect_socket effect_socket, Attributes attribute_boost,
                Special_stats special_stats_boost, double rage_boost, double duration, double cooldown,
